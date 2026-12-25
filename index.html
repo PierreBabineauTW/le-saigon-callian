@@ -256,10 +256,16 @@ footer{background:var(--vert);color:var(--pierre);padding:36px 0;font-size:14px}
 </div>
 </section>
 
+<details id="legal" style="max-width:1080px;margin:0 auto;padding:0 20px 32px;font-size:13px;opacity:.85">
+<summary style="cursor:pointer;font-weight:700">Mentions légales &amp; allergènes</summary>
+<p>Le Saigon — Centre Agora, RD562, 83440 Callian · 04 94 50 38 02 · Lun–Sam 10h–14h / 17h30–22h, dim fermé (horaires constatés Google, à faire valider). Commande à emporter via WhatsApp, sans paiement en ligne. Prix à valider avec le patron.</p>
+<p>Allergènes possibles : gluten, soja, sésame, arachide, fruits à coque, poisson (nuoc-mâm), crustacés, mollusques, œuf, lait, céleri, moutarde. Signalez toute allergie avant commande — liste détaillée sur place. Photos d&apos;ambiance génériques en attendant les vraies photos.</p>
+</details>
+
 <footer>
 <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
 <div><b class="be">LE SAIGON CALLIAN</b><br>Restaurant vietnamien à Callian, vietnamien Fayence, asiatique Pays de Fayence, Seillans, Montauroux, Saint-Cassien.</div>
-<div>FR / EN • Mentions légales • Facebook : saigoncallian<br>Fait avec 🍜 sur la colline</div>
+<div>FR / EN • <a href="#legal" style="color:inherit">Mentions légales</a> • <a href="https://www.facebook.com/saigoncallian" target="_blank" rel="noreferrer" style="color:inherit">Facebook : saigoncallian</a><br>Fait avec 🍜 sur la colline</div>
 </div>
 </footer>
 
@@ -270,6 +276,11 @@ footer{background:var(--vert);color:var(--pierre);padding:36px 0;font-size:14px}
 </div>
 
 <script>
+// images: masquer proprement si une URL distante échoue + lazy-load
+document.querySelectorAll('img').forEach(img=>{
+  img.loading='lazy';
+  img.addEventListener('error',()=>{img.style.display='none';},{once:true});
+});
 // horaires auto : dimanche fermé
 (function(){
   const d=new Date().getDay();
